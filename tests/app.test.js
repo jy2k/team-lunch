@@ -17,3 +17,16 @@ describe('app basics', () => {
     expect(names).toEqual(['dishes', 'menus', 'picks', 'settings', 'summaries', 'users']);
   });
 });
+
+describe('running online behind Render', () => {
+  it('marks the login cookie as secure when secureCookies is on', async () => {
+    const { createApp } = await import('../src/app.js');
+    const { addUser } = await import('./helpers.js');
+    const db = openDb(':memory:');
+    await addUser(db, { name: 'Ana', email: 'ana@x.com' });
+    const app = createApp({ db, slack: {}, now: () => new Date(), secureCookies: true });
+    const res = await request(app).post('/login').set('X-Forwarded-Proto', 'https')
+      .type('form').send({ email: 'ana@x.com', password: 'password123' });
+    expect(res.headers['set-cookie'][0]).toContain('Secure');
+  });
+});

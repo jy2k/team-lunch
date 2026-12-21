@@ -6,8 +6,12 @@ import authRoutes from './routes/auth.js';
 import todayRoutes from './routes/today.js';
 import adminRoutes from './routes/admin.js';
 
-export function createApp({ db, slack, now, sessionSecret = 'test-secret' }) {
+export function createApp({ db, slack, now, sessionSecret = 'test-secret', secureCookies = false }) {
   const app = express();
+
+  // Online, Render sits in front of the app and handles https.
+  // "trust proxy" lets the app see that the visitor used https, so it can send a secure login cookie.
+  if (secureCookies) app.set('trust proxy', 1);
 
   // Things every route can reach through req.app.locals
   app.locals.db = db;
@@ -24,7 +28,7 @@ export function createApp({ db, slack, now, sessionSecret = 'test-secret' }) {
       secret: sessionSecret,
       resave: false,
       saveUninitialized: false,
-      cookie: { httpOnly: true, sameSite: 'lax' },
+      cookie: { httpOnly: true, sameSite: 'lax', secure: secureCookies },
     })
   );
 

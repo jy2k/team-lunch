@@ -75,3 +75,43 @@ At most once a day, whichever comes first:
 
 The cutoff only works while the app is running (`npm start`). If the computer was asleep at the cutoff,
 the summary is sent as soon as the app is running again that day.
+
+## Put it online (Render)
+
+Online, the app runs on [Render](https://render.com) as an always-on service with a permanent disk for the
+database (about $7/month). The file `render.yaml` holds all the settings, so setup is mostly clicking.
+
+**1. Put the code on GitHub** (private repository)
+
+On https://github.com/new: name it `team-lunch`, choose **Private**, leave every "Add …" box unticked, and
+click **Create repository**. Then, in this folder (replace `YOUR-GITHUB-NAME`):
+
+```bash
+git remote add origin https://github.com/YOUR-GITHUB-NAME/team-lunch.git
+git push -u origin main
+```
+
+**2. Create the service on Render**
+
+1. Sign up at https://render.com with your GitHub account.
+2. Click **New** → **Blueprint**, pick the `team-lunch` repository, and allow Render to read it.
+3. Render asks for **TZ**: type your time zone, e.g. `Europe/London` or `America/New_York`
+   ([list](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), "TZ identifier" column).
+   This makes the cutoff use your local time.
+4. Click **Apply**. The first build takes a few minutes. Render needs a payment card for the paid plan.
+
+**3. Create your admin account online**
+
+The online app has its own, empty database. In Render, open the `team-lunch` service → **Shell**, and run:
+
+```bash
+npm run create-admin
+```
+
+**4. Set it up and share it**
+
+Open the address Render shows (like `https://team-lunch-xxxx.onrender.com`), log in, add your team, the menu,
+and the Slack webhook in Settings. Then send your team that address.
+
+**Updating later:** commit your change and run `git push`. Render puts the new version online automatically.
+Each update (and each restart) logs everyone out once; their data is kept.

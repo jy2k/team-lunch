@@ -1,19 +1,24 @@
 // Starts the real app: real database file, real clock, real Slack.
 import 'dotenv/config';
 import { mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { dbPath } from './config.js';
 import { createApp } from './app.js';
 import { openDb } from './db.js';
 import { realSlack } from './slack.js';
 import { checkCutoff } from './sender.js';
 
-mkdirSync('data', { recursive: true });
-const db = openDb('data/lunch.db');
+const file = dbPath();
+mkdirSync(dirname(file), { recursive: true });
+const db = openDb(file);
 
 const app = createApp({
   db,
   slack: realSlack,
   now: () => new Date(),
   sessionSecret: process.env.SESSION_SECRET || 'dev-only-secret',
+  // Online (Render sets NODE_ENV=production for us in render.yaml) the login cookie only travels over https.
+  secureCookies: process.env.NODE_ENV === 'production',
 });
 
 const port = process.env.PORT || 3000;

@@ -1,0 +1,25 @@
+# Render "Blueprint": tells Render how to run Team Lunch.
+# In Render: New → Blueprint → pick this GitHub repo, and it reads this file.
+services:
+  - type: web
+    name: team-lunch
+    runtime: node
+    plan: starter            # always on (free plans sleep and can't have a disk)
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "20"
+      - key: DB_PATH
+        value: /var/data/lunch.db   # on the permanent disk below
+      - key: SESSION_SECRET
+        generateValue: true          # Render makes a random secret for you
+      - key: TZ
+        sync: false                  # Render asks you for this: your time zone, e.g. Europe/London
+    disk:
+      name: lunch-data
+      mountPath: /var/data
+      sizeGB: 1

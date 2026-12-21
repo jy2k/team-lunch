@@ -2,6 +2,9 @@
 // Creates an admin account, or resets the password of an existing one.
 import { createInterface } from 'node:readline/promises';
 import { mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+import 'dotenv/config';
+import { dbPath } from '../src/config.js';
 import { openDb } from '../src/db.js';
 import { upsertAdmin } from '../src/users.js';
 
@@ -18,8 +21,9 @@ const email = await ask('Email: ');
 const password = await ask('Password (at least 8 characters): ');
 rl.close();
 
-mkdirSync('data', { recursive: true });
-const db = openDb('data/lunch.db');
+const file = dbPath();
+mkdirSync(dirname(file), { recursive: true });
+const db = openDb(file);
 try {
   upsertAdmin(db, { name, email, password });
   console.log(`Admin ready: ${email}`);
