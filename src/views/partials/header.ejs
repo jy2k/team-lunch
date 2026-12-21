@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · Team Lunch</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">
+    <img src="/logo-full.svg" alt="Archer" class="archer-logo archer-logo--on-light">
+    <img src="/logo-full-dark-bg.svg" alt="" class="archer-logo archer-logo--on-dark">
+    <span class="brand-app">Team Lunch</span>
+  </a>
+  <% if (user) { %>
+    <nav>
+      <a href="/today">Today</a>
+      <% if (user.is_admin) { %><a href="/admin/menu">Admin</a><% } %>
+      <a href="/password">Password</a>
+      <form method="post" action="/logout" class="inline"><button class="link">Log out</button></form>
+    </nav>
+  <% } %>
+</header>
+<main>

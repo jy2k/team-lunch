@@ -1,0 +1,42 @@
+<%- include('partials/header', { title: 'Team' }) %>
+<%- include('partials/admin-nav') %>
+<h1>Team</h1>
+<%- include('partials/messages') %>
+
+<table class="list">
+  <thead><tr><th>Name</th><th>Email</th><th>Orders lunch</th><th>Admin</th><th></th></tr></thead>
+  <tbody>
+  <% people.forEach(p => { %>
+    <tr class="<%= p.active ? '' : 'inactive' %>">
+      <td><%= p.name %><% if (!p.active) { %> (removed)<% } %></td>
+      <td><%= p.email %></td>
+      <td><%= p.orders_lunch ? 'Yes' : 'No' %></td>
+      <td><%= p.is_admin ? 'Yes' : 'No' %></td>
+      <td class="actions">
+        <% if (p.active) { %>
+          <a href="/admin/team/<%= p.id %>">Edit</a>
+          <form method="post" action="/admin/team/<%= p.id %>/deactivate" class="inline"
+                onsubmit="return confirm('Remove this person? They will no longer be able to log in.')">
+            <button class="link danger">Remove</button>
+          </form>
+        <% } else { %>
+          <form method="post" action="/admin/team/<%= p.id %>/reactivate" class="inline">
+            <button class="link">Restore</button>
+          </form>
+        <% } %>
+      </td>
+    </tr>
+  <% }) %>
+  </tbody>
+</table>
+
+<h2>Add a person</h2>
+<form method="post" action="/admin/team" class="card">
+  <label>Name <input name="name" value="<%= form.name || '' %>" required></label>
+  <label>Email <input type="email" name="email" value="<%= form.email || '' %>" required></label>
+  <label>Starter password (at least 8 characters) <input name="password" minlength="8" required></label>
+  <label class="check"><input type="checkbox" name="ordersLunch" <%= (form.ordersLunch || !form.name) ? 'checked' : '' %>> Orders lunch</label>
+  <label class="check"><input type="checkbox" name="isAdmin" <%= form.isAdmin ? 'checked' : '' %>> Admin</label>
+  <button type="submit">Add person</button>
+</form>
+<%- include('partials/footer') %>

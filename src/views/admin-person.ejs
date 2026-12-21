@@ -1,0 +1,14 @@
+<%- include('partials/header', { title: 'Edit ' + person.name }) %>
+<%- include('partials/admin-nav') %>
+<h1>Edit <%= person.name %></h1>
+<%- include('partials/messages') %>
+<form method="post" action="/admin/team/<%= person.id %>" class="card">
+  <label>Name <input name="name" value="<%= person.name %>" required></label>
+  <label>Email <input type="email" name="email" value="<%= person.email %>" required></label>
+  <label class="check"><input type="checkbox" name="ordersLunch" <%= person.orders_lunch === 1 ? 'checked' : '' %>> Orders lunch</label>
+  <label class="check"><input type="checkbox" name="isAdmin" <%= person.is_admin === 1 ? 'checked' : '' %>> Admin</label>
+  <label>New password (leave empty to keep the current one) <input name="newPassword" minlength="8"></label>
+  <button type="submit">Save</button>
+  <a href="/admin/team">Cancel</a>
+</form>
+<%- include('partials/footer') %>

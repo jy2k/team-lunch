@@ -1,0 +1,195 @@
+/* Archer brand tokens for HTML artifacts. Paste into the page's <style>, keeping the @import first. */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;900&family=Instrument+Sans:wght@400;600&family=Heebo:wght@400;600&display=swap');
+
+:root {
+  /* Brand colors: fixed in both modes */
+  --archer-ink: #212121;
+  --archer-blue: #2A3EFF;          /* focal point; White text on it */
+  --archer-neon-yellow: #E5FF00;   /* marker fill; Ink text on it in both modes */
+  --archer-red: #DA4033;           /* risk; short White labels only */
+  --archer-purple: #8038F3;        /* decisions; White text; never touching Blue */
+  --archer-light-pink: #FFA3FF;    /* high priority; Ink text on it */
+  --archer-light-blue: #628AFF;    /* panels and dividers; large Ink type only */
+  --archer-pink: #F253F2;          /* documents: small accent only */
+  --archer-paper: #FBF9F4;         /* slides */
+  --archer-old-paper: #FFF9F2;     /* documents and pages */
+  --archer-white: #FFFFFF;
+  --archer-grey: #646464;
+
+  /* Roles: light mode */
+  color-scheme: light;
+  --archer-bg: var(--archer-old-paper);
+  --archer-surface: var(--archer-white);   /* cards: always with a --archer-stroke outline */
+  --archer-text: var(--archer-ink);
+  --archer-text-muted: var(--archer-grey);
+  --archer-line: var(--archer-ink);
+
+  /* Type and shape */
+  --archer-font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --archer-font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --archer-font-hebrew: "Heebo", Arial, sans-serif;
+  --archer-stroke: 1px;            /* 0.75pt */
+  --archer-radius: 7px;            /* about 0.07 in, the template's card radius */
+  --archer-radius-pill: 999px;
+}
+
+/* Dark mode follows the brand's Ink pairings: White text and lines, no Grey on Ink */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --archer-bg: var(--archer-ink);
+    --archer-surface: var(--archer-ink);
+    --archer-text: var(--archer-white);
+    --archer-text-muted: var(--archer-white);
+    --archer-line: var(--archer-white);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --archer-bg: var(--archer-ink);
+  --archer-surface: var(--archer-ink);
+  --archer-text: var(--archer-white);
+  --archer-text-muted: var(--archer-white);
+  --archer-line: var(--archer-white);
+}
+
+body { background: var(--archer-bg); color: var(--archer-text); font-family: var(--archer-font-body); }
+h1, h2, h3 { font-family: var(--archer-font-display); font-weight: 600; }
+:lang(he) { font-family: var(--archer-font-hebrew); }
+
+/* Logo: put both SVGs in the footer; the right one shows for the viewer's mode */
+.archer-logo { height: 50px; width: auto; }  /* about 124px wide, above the 120px minimum */
+.archer-logo--on-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .archer-logo--on-light { display: none; }
+  :root:not([data-theme="light"]) .archer-logo--on-dark { display: inline-block; }
+}
+:root[data-theme="dark"] .archer-logo--on-light { display: none; }
+:root[data-theme="dark"] .archer-logo--on-dark { display: inline-block; }
+
+/* ================================================================
+   Team Lunch styles, built on the Archer tokens above.
+   Light areas stay neutral; Archer Blue marks the main action.
+   ================================================================ */
+
+* { box-sizing: border-box; }
+body { margin: 0; font-size: 16px; line-height: 1.5; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+
+h1, h2 { line-height: 1.1; margin: 28px 0 12px; }
+h1 { font-size: 40px; }
+h2 { font-size: 26px; }
+a { color: var(--archer-text); }
+
+/* ---------- Header ---------- */
+.site-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px;
+  border-bottom: var(--archer-stroke) solid var(--archer-line);
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand .archer-logo { height: 50px; }
+.brand-app {
+  font-family: var(--archer-font-display); font-weight: 600; font-size: 22px;
+  padding-left: 12px; border-left: var(--archer-stroke) solid var(--archer-line);
+}
+.site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.site-header nav a, .site-header nav button.link { text-decoration: none; font-weight: 600; }
+.site-header nav a:hover { text-decoration: underline; }
+
+/* Admin section tabs: outlined pills */
+.admin-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.admin-nav a {
+  font-family: var(--archer-font-display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em;
+  padding: 4px 14px; border: var(--archer-stroke) solid var(--archer-line);
+  border-radius: var(--archer-radius-pill); text-decoration: none;
+}
+
+/* ---------- Cards and forms ---------- */
+.card {
+  background: var(--archer-surface);
+  border: var(--archer-stroke) solid var(--archer-line);
+  border-radius: var(--archer-radius);
+  padding: 16px;
+  margin: 0 0 12px;
+}
+form.card { display: flex; flex-direction: column; gap: 12px; }
+label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
+label.check { flex-direction: row; align-items: center; gap: 8px; }
+input:not([type="checkbox"]):not([type="radio"]) {
+  font: inherit; font-weight: 400; color: var(--archer-text); background: var(--archer-surface);
+  border: var(--archer-stroke) solid var(--archer-line); border-radius: var(--archer-radius);
+  padding: 8px 10px; width: 100%;
+}
+input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--archer-blue); outline-offset: 2px; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--archer-blue); width: 18px; height: 18px; }
+
+/* Primary button: Archer Blue with white text, full capsule */
+button {
+  font: inherit; font-weight: 600; cursor: pointer;
+  background: var(--archer-blue); color: var(--archer-white);
+  border: none; border-radius: var(--archer-radius-pill);
+  padding: 10px 22px; align-self: flex-start;
+}
+button:hover { filter: brightness(1.1); }
+/* Secondary button: Ink outline, no fill */
+button.secondary {
+  background: none; color: var(--archer-text);
+  border: var(--archer-stroke) solid var(--archer-line); padding: 9px 21px;
+}
+/* Text-style buttons (Log out, Remove, Delete) */
+button.link {
+  background: none; color: var(--archer-text); padding: 0; border-radius: 0;
+  text-decoration: underline; font-weight: 600;
+}
+button.link.danger { color: var(--archer-red); }
+form.inline { display: inline; }
+
+.hint { color: var(--archer-text-muted); margin: 0; }
+.empty { font-size: 18px; }
+
+/* ---------- Messages: words carry the meaning, the outline color supports it ---------- */
+.msg {
+  border: var(--archer-stroke) solid; border-radius: var(--archer-radius);
+  padding: 10px 14px; font-weight: 600; background: var(--archer-surface);
+}
+.msg.success { border-color: var(--archer-blue); }
+.msg.error { border-color: var(--archer-red); border-left-width: 6px; }
+
+/* ---------- Today: pick a dish ---------- */
+.pick-form { display: flex; flex-direction: column; gap: 10px; }
+.choice {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center;
+  background: var(--archer-surface);
+  border: var(--archer-stroke) solid var(--archer-line); border-radius: var(--archer-radius);
+  padding: 14px 16px; cursor: pointer; font-weight: 400;
+}
+.choice:has(input:checked) { border-color: var(--archer-blue); box-shadow: inset 0 0 0 1px var(--archer-blue); }
+.choice-name { font-family: var(--archer-font-display); font-weight: 600; font-size: 22px; }
+.choice-desc { grid-column: 2; color: var(--archer-text-muted); }
+
+/* ---------- Admin: menu ---------- */
+.dishes { list-style: none; padding: 0; margin: 0 0 12px; }
+.dishes li { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.dish-edit { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; }
+.dish-edit input { flex: 1 1 160px; width: auto !important; }
+.picks { padding-left: 20px; }
+.waiting { font-weight: 600; }
+
+/* ---------- Admin: team table (stacks on phones) ---------- */
+.list { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+.list th { font-family: var(--archer-font-display); font-weight: 600; text-transform: uppercase; text-align: left; }
+.list th, .list td { padding: 8px; border-bottom: var(--archer-stroke) solid var(--archer-line); vertical-align: top; }
+.list .actions { white-space: nowrap; display: flex; gap: 12px; }
+.list tr.inactive td { color: var(--archer-text-muted); }
+
+@media (max-width: 600px) {
+  h1 { font-size: 32px; }
+  .list thead { display: none; }
+  .list, .list tbody, .list tr, .list td { display: block; width: 100%; }
+  .list tr { border: var(--archer-stroke) solid var(--archer-line); border-radius: var(--archer-radius); margin-bottom: 8px; padding: 4px 0; }
+  .list td { border: none; padding: 4px 12px; }
+  .list td:first-child { font-family: var(--archer-font-display); font-weight: 600; font-size: 20px; }
+  .list td:nth-child(3)::before { content: "Orders lunch: "; font-weight: 600; }
+  .list td:nth-child(4)::before { content: "Admin: "; font-weight: 600; }
+}

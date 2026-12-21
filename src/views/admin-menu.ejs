@@ -1,0 +1,62 @@
+<%- include('partials/header', { title: "Today's menu" }) %>
+<%- include('partials/admin-nav') %>
+<h1>Menu for <%= prettyToday %></h1>
+<%- include('partials/messages') %>
+
+<% if (dishes.length === 0) { %>
+  <p>No dishes yet today. Add the first one below.</p>
+<% } %>
+
+<ul class="dishes">
+<% dishes.forEach(d => { %>
+  <li class="card">
+    <form method="post" action="/admin/menu/dishes/<%= d.id %>" class="dish-edit">
+      <input name="name" value="<%= d.name %>" aria-label="Dish name" required>
+      <input name="description" value="<%= d.description %>" aria-label="Description" placeholder="Description (optional)">
+      <button type="submit" class="secondary">Save</button>
+    </form>
+    <form method="post" action="/admin/menu/dishes/<%= d.id %>/delete" class="inline"
+          onsubmit="return confirm('Delete this dish? Anyone who picked it will need to pick again.')">
+      <button class="link danger">Delete</button>
+    </form>
+  </li>
+<% }) %>
+</ul>
+
+<h2>Add a dish</h2>
+<form method="post" action="/admin/menu/dishes" class="card">
+  <label>Dish name <input name="name" required></label>
+  <label>Description (optional) <input name="description" placeholder="e.g. vegetarian, contains nuts"></label>
+  <button type="submit">Add dish</button>
+</form>
+
+<h2>Picks so far</h2>
+<% if (picks.length === 0) { %>
+  <p>Nobody has picked yet.</p>
+<% } else { %>
+  <ul class="picks">
+    <% picks.forEach(p => { %><li><strong><%= p.name %></strong>: <%= p.dish %></li><% }) %>
+  </ul>
+<% } %>
+<% if (missing.length) { %>
+  <p class="waiting">Still waiting for: <%= missing.join(', ') %></p>
+<% } %>
+
+<h2>Slack summary</h2>
+<% if (status.sentAt) { %>
+  <p class="msg success">Summary sent at <%= status.sentAt.slice(11) %></p>
+<% } else { %>
+  <% if (webhookMissing) { %>
+    <p class="msg error">Slack isn't connected yet. Add the webhook in <a href="/admin/settings">Settings</a>, or nothing will be posted.</p>
+  <% } %>
+  <% if (status.lastError) { %><p class="msg error">Last try failed: <%= status.lastError %></p><% } %>
+  <% if (status.attempted) { %>
+    <p>The automatic send at the cutoff didn't go through. Press Send now to try again.</p>
+  <% } else { %>
+    <p>The summary is sent automatically once everyone has picked, or at the cutoff time.</p>
+  <% } %>
+<% } %>
+<form method="post" action="/admin/send">
+  <button type="submit">Send now</button>
+</form>
+<%- include('partials/footer') %>

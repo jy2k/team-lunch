@@ -1,0 +1,20 @@
+<%- include('partials/header', { title: 'Today' }) %>
+<h1>Hi <%= user.name %>, what's for lunch?</h1>
+<%- include('partials/messages') %>
+
+<% if (dishes.length === 0) { %>
+  <p class="empty">No menu yet today. Check back soon.</p>
+<% } else { %>
+  <% if (!myPick) { %><p class="hint">You haven't picked yet.</p><% } %>
+  <form method="post" action="/today/pick" class="pick-form">
+    <% dishes.forEach(d => { %>
+      <label class="choice">
+        <input type="radio" name="dishId" value="<%= d.id %>" <%= d.id === myPick ? 'checked' : '' %> required>
+        <span class="choice-name"><%= d.name %></span>
+        <% if (d.description) { %><span class="choice-desc"><%= d.description %></span><% } %>
+      </label>
+    <% }) %>
+    <button type="submit">Save my pick</button>
+  </form>
+<% } %>
+<%- include('partials/footer') %>
